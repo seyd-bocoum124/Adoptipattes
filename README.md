@@ -78,7 +78,7 @@ python app.py
 Ouvrez ensuite votre navigateur à l'adresse : http://localhost:5000
 
 📁 Structure des Fichiers
-
+```
 text
 adoptipattes/
 ├── app.py                 # Application Flask principale
@@ -95,3 +95,4 @@ adoptipattes/
 │   └── js/
 │       └── script.js     # JavaScript client
 └── README.md
+```
