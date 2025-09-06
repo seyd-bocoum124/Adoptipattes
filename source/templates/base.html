@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Adoption d'animaux{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Adoption d'animaux</h1>
+            <nav>
+                <a href="{{ url_for('index') }}">Accueil</a>
+                <a href="{{ url_for('ajouter') }}">Ajouter un animal</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="wrapper">
+        {% block content %}{% endblock %}
+    </div>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 Adoption d'animaux. Tous droits réservés.</p>
+            <p><a href="mailto:contact@adoption.com">Contactez-nous</a></p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

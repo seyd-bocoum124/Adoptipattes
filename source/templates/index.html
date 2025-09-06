@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<blockquote class="quote">
+    Adopter un animal, c'est offrir une seconde chance à un être vivant qui attend un foyer chaleureux. Que ce soit un chien, un chat, un lapin ou même un oiseau, chaque adoption est une opportunité de changer la vie d'un animal en quête d'affection et de sécurité. Ces compagnons de vie apportent de la joie, de l'amour inconditionnel et une présence réconfortante dans nos quotidiens.
+
+    Cependant, adopter un animal est aussi un engagement à long terme. Cela signifie être prêt à répondre à ses besoins physiques, émotionnels et médicaux. Un animal adopté devient un membre à part entière de la famille, nécessitant du temps, de l'attention et des soins adaptés.
+
+    Les refuges regorgent de merveilleux animaux, chacun avec une histoire unique. En choisissant l’adoption, vous contribuez non seulement à réduire le nombre d’animaux abandonnés, mais vous libérez aussi une place pour qu’un autre animal puisse être secouru.
+
+    Adopter, c'est sauver une vie et en enrichir une autre. Alors, pourquoi attendre ? Transformez votre maison en un havre de paix pour un animal qui n’attend que vous. ❤️
+</blockquote>
+<h2>Animaux disponibles pour adoption</h2>
+<ul class="animal-list">
+    {% for animal in animals %}
+    <li>
+        <a href="{{ url_for('details', animal_id=animal['id']) }}">
+            {{ animal['nom'] }} - {{ animal['espece'] }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+
+<form method="GET" action="{{ url_for('search') }}" class="formulaire-recherche">
+    <label for="recherche">Rechercher par espèce :</label>
+    <input type="text" id="recherche" name="espece" placeholder="Entrez une espèce...">
+    <button type="submit">Rechercher</button>
+</form>
+
+
+
+{% endblock %}

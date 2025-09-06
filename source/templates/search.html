@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Résultats de recherche{% endblock %}
+
+{% block content %}
+<h2>Résultats de recherche pour "{{ query }}"</h2>
+<ul class="search-results">
+    {% for animal in animals %}
+    <li>
+        <a href="{{ url_for('details', animal_id=animal['id']) }}">
+            {{ animal['nom'] }} - {{ animal['description'] }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
